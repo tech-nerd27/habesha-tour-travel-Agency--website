@@ -1,0 +1,176 @@
+/* Heritage Root Variables */
+:root {
+    --ethiopian-brown: #2d1e14;
+    --royal-gold: #d4af37;
+    --liquid-gold: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728);
+    --soft-cream: #fdfaf5;
+    --white: #ffffff;
+    --transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* 1. Feature: Custom Branded Scrollbar (Maintained) */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--soft-cream); }
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(var(--ethiopian-brown), var(--royal-gold));
+    border-radius: 10px;
+}
+
+/* 2. Global Styling */
+body {
+    background-color: var(--soft-cream);
+    color: var(--ethiopian-brown);
+    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* --- UNIFIED HEADER --- */
+.main-nav {
+    background: white;
+    padding: 15px 5%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.05);
+}
+.nav-container { width: 100%; max-width: 1100px; display: flex; justify-content: space-between; align-items: center; }
+#logo { height: 50px; border-radius: 5px; }
+#logo-container { display: flex; align-items: center; gap: 15px; }
+#logo-container h1 { font-family: 'Cinzel', serif; font-size: 0.9rem; text-transform: uppercase; margin: 0; }
+
+.btn-home {
+    padding: 8px 20px;
+    border-radius: 50px;
+    border: 1.5px solid var(--ethiopian-brown);
+    background: transparent;
+    cursor: pointer;
+    font-weight: 600;
+    transition: var(--transition);
+}
+.btn-home:hover { background: var(--ethiopian-brown); color: var(--royal-gold); }
+
+/* 3. Hero Section (Maintained Header logic) */
+.terms-hero {
+    width: 100%;
+    background-color: var(--ethiopian-brown);
+    color: var(--royal-gold);
+    text-align: center;
+    padding: 80px 0 100px;
+    border-bottom: 4px solid var(--royal-gold);
+    animation: fadeInDown 0.8s ease-out;
+}
+
+.terms-hero h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 3rem;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+/* 4. Glass-Card Layout (Maintained Logic) */
+main {
+    max-width: 900px;
+    background: var(--white);
+    margin: -60px auto 80px auto;
+    padding: 60px;
+    border-radius: 15px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+    animation: fadeInUp 1s ease-out;
+    line-height: 1.8;
+}
+
+/* 5. Section Separators (Maintained Gradient) */
+hr {
+    border: 0;
+    height: 1px;
+    background-image: linear-gradient(to right, transparent, var(--royal-gold), transparent);
+    margin: 40px 0;
+    opacity: 0.5;
+}
+
+h2 {
+    color: var(--ethiopian-brown);
+    font-family: 'Cinzel', serif;
+    border-left: 5px solid var(--royal-gold);
+    padding-left: 20px;
+    margin-top: 0;
+    font-size: 1.5rem;
+}
+
+/* 6. Interactive Table Styling (Maintained Features) */
+.table-container { overflow-x: auto; border-radius: 10px; }
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 25px 0;
+    background: #fffdf9;
+}
+
+table th {
+    background-color: var(--ethiopian-brown);
+    color: var(--royal-gold);
+    padding: 18px;
+    text-align: left;
+    font-family: 'Cinzel', serif;
+}
+
+table td { padding: 15px; border-bottom: 1px solid #eee; }
+table tr:nth-child(even) { background-color: #f9f4e8; }
+
+table tr:hover {
+    background-color: #f4e1a1; /* Feature: Row Highlight */
+    transition: 0.3s;
+}
+
+/* 7. List Styling (Maintained Interaction) */
+li {
+    margin-bottom: 15px;
+    transition: transform 0.3s;
+    cursor: default;
+}
+
+li:hover {
+    transform: translateX(10px); /* Feature: List Interaction */
+    color: var(--royal-gold);
+}
+
+/* 8. Unified Footer */
+.about-footer {
+    background-color: var(--ethiopian-brown);
+    color: white;
+    text-align: center;
+    padding: 60px 0 40px;
+}
+.social-links img { width: 30px; margin: 0 10px; transition: 0.3s; }
+.social-links img:hover { transform: scale(1.2); }
+
+.royal-btn {
+    display: inline-block;
+    padding: 12px 35px;
+    background: var(--liquid-gold);
+    color: var(--ethiopian-brown);
+    text-decoration: none;
+    border-radius: 50px;
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    margin: 20px 0;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+    main { padding: 30px; margin-top: -40px; }
+    .terms-hero h1 { font-size: 2rem; }
+}

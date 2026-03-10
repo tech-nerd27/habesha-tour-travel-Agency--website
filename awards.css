@@ -1,0 +1,237 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&display=swap');
+
+:root {
+    --ethiopian-brown: #2d1e14;
+    --royal-gold: #d4af37;
+    --liquid-gold: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728);
+    --soft-gold: #e5d39a;
+    --paper: #fdfaf5;
+    --white: #ffffff;
+    --transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+body {
+    background-color: var(--paper);
+    color: var(--ethiopian-brown);
+    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+/* --- STANDARDIZED HEADER (Homepage Match) --- */
+.main-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(15px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.05);
+}
+
+#logo-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+#logo { 
+    height: 55px; 
+    border-radius: 8px; 
+}
+
+.main-nav h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    color: var(--ethiopian-brown);
+    letter-spacing: 2px;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+.btn-nav {
+    font-family: 'Montserrat', sans-serif;
+    padding: 10px 22px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: var(--transition);
+    border: 1.5px solid var(--ethiopian-brown);
+    background: transparent;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    color: var(--ethiopian-brown);
+}
+
+.btn-nav:hover {
+    background: var(--ethiopian-brown);
+    color: var(--royal-gold);
+    transform: translateY(-3px);
+}
+
+/* --- AWARDS TYPOGRAPHY --- */
+.awards-hero {
+    text-align: center;
+    padding: 60px 10% 40px;
+}
+
+.awards-hero h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 2.5rem;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    color: var(--ethiopian-brown);
+}
+
+h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.4rem;
+    text-transform: uppercase;
+    color: var(--royal-gold);
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* --- CERTIFICATIONS (Badge Style) --- */
+.image-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px;
+}
+
+.image-container img {
+    width: 80px; 
+    height: 80px;
+    object-fit: contain;
+    background: #fff;
+    padding: 10px;
+    border: 1px solid var(--soft-gold);
+    border-radius: 50%;
+    filter: grayscale(100%);
+    opacity: 0.7;
+    transition: all 0.4s ease;
+}
+
+.image-container img:hover {
+    filter: grayscale(0%);
+    opacity: 1;
+    transform: scale(1.2);
+    border-color: var(--royal-gold);
+}
+
+/* --- MEDIA CARDS --- */
+.content-section {
+    max-width: 800px;
+    margin: auto;
+    padding: 0 20px;
+}
+
+.media-card {
+    border-left: 4px solid var(--royal-gold);
+    padding: 10px 0 10px 25px;
+    margin-bottom: 40px;
+    background: rgba(212, 175, 55, 0.03);
+}
+
+.publish-date {
+    font-weight: bold;
+    font-size: 0.8rem;
+    color: var(--royal-gold);
+    text-transform: uppercase;
+}
+
+.notable-quote {
+    font-style: italic;
+    color: #5d4037;
+    font-weight: 600;
+    margin: 15px 0;
+}
+
+.feature-link {
+    color: var(--ethiopian-brown);
+    font-size: 0.85rem;
+    font-weight: bold;
+    text-decoration: none;
+    border-bottom: 1px solid var(--royal-gold);
+}
+
+/* --- PARTNERSHIPS --- */
+.partnership-box {
+    background: var(--white);
+    padding: 20px;
+    border-radius: 4px;
+    border: 1px solid #eee;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+}
+
+.vibe-tag {
+    display: inline-block;
+    background: var(--ethiopian-brown);
+    color: var(--royal-gold);
+    font-size: 0.7rem;
+    padding: 4px 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-top: 10px;
+}
+
+/* --- DIVIDER --- */
+.luxury-hr {
+    border: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--royal-gold), transparent);
+    margin: 60px 0;
+    opacity: 0.4;
+}
+
+/* --- STANDARDIZED FOOTER (Homepage Match) --- */
+footer {
+    background-color: var(--ethiopian-brown);
+    color: var(--paper);
+    padding: 80px 5% 40px;
+    margin-top: 60px;
+}
+
+footer ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+}
+
+footer ul li a {
+    color: var(--royal-gold);
+    text-decoration: none;
+    font-weight: 400;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+footer ul li a:hover {
+    color: var(--white);
+    letter-spacing: 2px;
+}
+
+footer p {
+    text-align: center;
+    margin-top: 60px;
+    font-size: 0.75rem;
+    opacity: 0.5;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 768px) {
+    .awards-hero h1 { font-size: 1.8rem; }
+    .main-nav h1 { font-size: 0.8rem; letter-spacing: 1px; }
+}

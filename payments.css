@@ -1,0 +1,185 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&display=swap');
+
+:root {
+    --ethiopian-brown: #2d1e14;
+    --royal-gold: #d4af37;
+    --liquid-gold: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728);
+    --soft-cream: #fdfaf5;
+    --white: #ffffff;
+    --transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+body {
+    background-color: var(--soft-cream);
+    color: var(--ethiopian-brown);
+    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* --- Standardized Navigation --- */
+.nav-header {
+    padding: 20px 5%;
+    background-color: var(--white);
+    border-bottom: 1px solid #eee;
+}
+
+.btn-home {
+    text-decoration: none;
+    color: var(--ethiopian-brown);
+    font-weight: bold;
+    border: 2px solid var(--ethiopian-brown);
+    padding: 8px 16px;
+    border-radius: 4px;
+    transition: 0.3s;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+}
+
+.btn-home:hover {
+    background-color: var(--ethiopian-brown);
+    color: var(--royal-gold);
+}
+
+/* --- Header Styling --- */
+.main-payment-header {
+    text-align: center;
+    padding: 60px 20px;
+    background: var(--ethiopian-brown);
+    color: var(--royal-gold);
+}
+
+.main-payment-header h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 3rem;
+    margin: 0;
+    letter-spacing: 4px;
+}
+
+#currency-switcher {
+    margin-top: 30px;
+}
+
+.switcher-btn {
+    background: transparent;
+    border: 1px solid var(--royal-gold);
+    color: var(--royal-gold);
+    padding: 10px 20px;
+    margin: 0 5px;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    text-transform: uppercase;
+    transition: var(--transition);
+}
+
+.switcher-btn:hover {
+    background: var(--royal-gold);
+    color: var(--ethiopian-brown);
+}
+
+/* --- Content Layout --- */
+.heritage-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+.section-title {
+    font-family: 'Cinzel', serif;
+    color: var(--ethiopian-brown);
+    text-align: center;
+    border-bottom: 2px solid var(--royal-gold);
+    display: table;
+    margin: 0 auto 40px;
+    padding-bottom: 10px;
+}
+
+.payment-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.payment-method-card {
+    background: var(--white);
+    padding: 30px;
+    text-align: center;
+    border: 1px solid rgba(0,0,0,0.05);
+    transition: var(--transition);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+}
+
+.payment-method-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--royal-gold);
+    box-shadow: 0 15px 40px rgba(45, 30, 20, 0.1);
+}
+
+.payment-method-card img {
+    height: 50px;
+    margin-bottom: 20px;
+}
+
+.payment-method-card h3 {
+    font-family: 'Cinzel', serif;
+    margin-bottom: 15px;
+}
+
+/* --- Booking Steps --- */
+.luxury-steps {
+    counter-reset: step-counter;
+    list-style: none;
+    padding: 0;
+}
+
+.luxury-steps li {
+    counter-increment: step-counter;
+    position: relative;
+    padding: 15px 0 15px 60px;
+    border-bottom: 1px solid #eee;
+}
+
+.luxury-steps li::before {
+    content: counter(step-counter);
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    background: var(--ethiopian-brown);
+    color: var(--royal-gold);
+    border-radius: 50%;
+    text-align: center;
+    line-height: 40px;
+    font-weight: bold;
+    font-family: 'Cinzel', serif;
+}
+
+/* --- Footer & Policies --- */
+.policy-heritage-box {
+    background: var(--white);
+    border-left: 5px solid var(--royal-gold);
+    padding: 30px;
+    margin-top: 50px;
+}
+
+.trust-icons-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.trust-icons-container img {
+    height: 70px;
+    filter: sepia(1) saturate(0.5);
+}
+
+.heritage-hr {
+    border: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--royal-gold), transparent);
+    margin: 80px 0;
+    opacity: 0.3;
+}

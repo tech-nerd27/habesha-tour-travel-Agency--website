@@ -1,0 +1,106 @@
+/* Heritage Root Colors */
+:root {
+    --ethiopian-brown: #2d1e14;
+    --royal-gold: #d4af37;
+    --white: #ffffff;
+    --transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+body {
+    background-color: var(--white);
+    color: var(--ethiopian-brown);
+    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+    text-align: center;
+}
+
+/* Header Styling - Matching Homepage */
+.main-nav {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 15px 5%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.05);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#logo-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+#logo { height: 55px; border-radius: 8px; }
+
+header h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    color: var(--ethiopian-brown);
+    letter-spacing: 2px;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+/* Standardized Button Format */
+button {
+    font-family: 'Montserrat', sans-serif;
+    padding: 10px 22px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: var(--transition);
+    border: 1.5px solid var(--ethiopian-brown);
+    background: transparent;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    background: var(--ethiopian-brown);
+    color: var(--royal-gold);
+    box-shadow: 0 10px 20px rgba(45, 30, 20, 0.2);
+}
+
+/* Sections & Table */
+.about-hero { padding: 80px 20px; background-color: #fdfaf5; }
+.hero-content h1 { font-family: 'Cinzel', serif; font-size: 2.5rem; }
+
+.team-section { max-width: 800px; margin: 60px auto; padding: 0 20px; }
+.team-table { width: 100%; border-collapse: collapse; margin-top: 30px; }
+.team-table th { background: var(--ethiopian-brown); color: white; padding: 15px; }
+.team-table td { padding: 12px; border-bottom: 1px solid #eee; }
+
+/* Footer */
+.about-footer {
+    background-color: var(--ethiopian-brown);
+    color: white;
+    padding: 60px 0 40px;
+}
+
+.social-links img { width: 35px; margin: 0 12px; transition: transform 0.3s ease; }
+.social-links img:hover { transform: scale(1.1); }
+
+/* Liquid Gold Contact Button (The Highlight Button) */
+.royal-btn {
+    display: inline-block;
+    font-family: 'Cinzel', serif;
+    padding: 14px 35px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    background: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728);
+    color: var(--ethiopian-brown);
+    text-transform: uppercase;
+    box-shadow: 0 5px 15px rgba(191, 149, 63, 0.4);
+    transition: var(--transition);
+}
+
+.royal-btn:hover { transform: translateY(-3px); filter: brightness(1.1); }

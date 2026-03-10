@@ -1,0 +1,156 @@
+/* Heritage Root Variables */
+:root {
+    --ethiopian-brown: #2d1e14;
+    --royal-gold: #d4af37;
+    --liquid-gold: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728);
+    --soft-cream: #fdfaf5;
+    --white: #ffffff;
+    --transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--soft-cream);
+    color: var(--ethiopian-brown);
+    text-align: center;
+}
+
+/* Header Styling */
+.main-nav {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 15px 5%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.05);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#logo-container { display: flex; align-items: center; gap: 15px; }
+#logo { height: 55px; border-radius: 8px; }
+
+#logo-container h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    color: var(--ethiopian-brown);
+    letter-spacing: 2px;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+/* Back to Home Button Style */
+.btn-home {
+    font-family: 'Montserrat', sans-serif;
+    padding: 10px 25px;
+    border-radius: 50px;
+    border: 1.5px solid var(--ethiopian-brown);
+    background: transparent;
+    font-weight: 600;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-home:hover {
+    background: var(--ethiopian-brown);
+    color: var(--royal-gold);
+}
+
+/* Hero Section */
+.hotel-hero { padding: 60px 20px; }
+.hotel-hero h1 { font-family: 'Cinzel', serif; font-size: 2.8rem; margin: 0; }
+.hotel-hero h3 { color: var(--royal-gold); text-transform: uppercase; letter-spacing: 3px; font-weight: 400; }
+
+/* Hotel Cards Layout */
+.hotel-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 40px;
+    padding: 0 8% 100px;
+}
+
+.package-card {
+    background: var(--white);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 15px 45px rgba(0,0,0,0.05);
+    transition: var(--transition);
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+}
+
+.package-card:hover { transform: translateY(-10px); }
+
+.hotel-img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+}
+
+.card-content { padding: 25px; flex-grow: 1; display: flex; flex-direction: column; }
+
+.package-card h3 { 
+    font-family: 'Cinzel', serif; 
+    margin: 0 0 15px; 
+    font-size: 1.3rem; 
+    border-bottom: 2px solid var(--royal-gold);
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+.travel-tips { font-size: 0.9rem; color: #555; }
+.travel-tips ul { padding-left: 20px; margin-bottom: 20px; }
+
+.price-val { font-size: 1.1rem; margin-top: auto; }
+
+/* Royal Button for Booking and Contact */
+.royal-btn {
+    display: inline-block;
+    font-family: 'Cinzel', serif;
+    padding: 14px 35px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    background: var(--liquid-gold);
+    color: var(--ethiopian-brown);
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(191, 149, 63, 0.4);
+    transition: var(--transition);
+    text-transform: uppercase;
+    font-size: 0.85rem;
+}
+
+.card-btn { margin-top: 15px; width: 80%; align-self: center; }
+
+.royal-btn:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.1);
+}
+
+/* Footer Styling */
+.about-footer {
+    background-color: var(--ethiopian-brown);
+    color: white;
+    padding: 60px 0 40px;
+    margin-top: 50px;
+}
+
+.social-links { margin-bottom: 25px; }
+.social-links img { width: 35px; margin: 0 12px; transition: 0.3s ease; }
+.social-links img:hover { transform: scale(1.1); }
+
+.footer-cta { margin-bottom: 30px; }
+
+.about-footer p { opacity: 0.6; font-size: 0.8rem; margin-top: 30px; }
+
+@media (max-width: 768px) {
+    #logo-container h1 { display: none; }
+}

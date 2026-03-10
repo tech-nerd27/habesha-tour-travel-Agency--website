@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habesha Travel: Hawassa Experience</title>
+    <style>
+        /* 1. Brand Variables */
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&display=swap');
+
+        :root {
+            --ethiopian-brown: #2d1e14;
+            --royal-gold: #d4af37;
+            --liquid-gold: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728);
+            --soft-cream: #fdfaf5;
+            --white: #ffffff;
+            --transition: 0.7s cubic-bezier(.2, .6, .3, 1);
+        }
+
+        /* 2. Global Layout */
+        body {
+            background-color: var(--soft-cream);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 95%;
+            height: 85vh;
+        }
+
+        .items {
+            display: flex;
+            gap: 0.8rem;
+            width: 100%;
+            height: 100%;
+            perspective: 2000px;
+        }
+
+        /* 3. Item Styling (Heritage Theme) */
+        .item {
+            position: relative;
+            flex: 0.6;
+            height: 100%;
+            background-color: var(--ethiopian-brown);
+            cursor: pointer;
+            border-radius: 4px; /* Slight rounding for a premium card feel */
+            transition: flex var(--transition), transform var(--transition), filter var(--transition);
+            filter: grayscale(1) brightness(0.5);
+            overflow: hidden;
+            border: 1px solid rgba(45, 30, 20, 0.1);
+        }
+
+        /* 4. Active State (Luxury Focus) */
+        .item.active {
+            flex: 5;
+            filter: grayscale(0) brightness(1);
+            transform: translateZ(30px);
+            border: 2px solid var(--royal-gold);
+            z-index: 10;
+            box-shadow: 0 30px 60px rgba(45, 30, 20, 0.4);
+        }
+
+        .item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            pointer-events: none;
+        }
+
+        /* 5. Content & Typography (Luxury Heritage) */
+        .content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 80px 50px 50px 50px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9) 60%);
+            color: var(--white);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 0.6s ease;
+            pointer-events: none;
+        }
+
+        .item.active .content {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .content h2 { 
+            margin: 0; 
+            color: var(--royal-gold); 
+            font-family: 'Cinzel', serif; 
+            text-transform: uppercase; 
+            font-size: 3rem; 
+            letter-spacing: 4px; 
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .content p { 
+            font-size: 1.1rem; 
+            margin: 20px 0; 
+            max-width: 700px; 
+            line-height: 1.7; 
+            color: var(--soft-cream); 
+            font-weight: 300;
+        }
+
+        .btn-booking {
+            display: inline-block;
+            padding: 14px 40px;
+            background: var(--liquid-gold);
+            color: var(--ethiopian-brown);
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            transition: 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .btn-booking:hover {
+            background: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        /* 6. Fan Tiling Effect */
+        .item.active + .item { transform: rotateY(18deg) scale(0.95); }
+        .items:has(.item.active) .item:has(+ .active) { transform: rotateY(-18deg) scale(0.95); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .content h2 { font-size: 2rem; }
+            .content p { font-size: 0.9rem; }
+            .item.active { flex: 10; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <div class="items">
+        
+        <div class="item active" tabindex="0">
+            <img src="city.jpg" alt="Hawassa Vibrant City">
+            <div class="content">
+                <h2>Vibrant City</h2>
+                <p>Experience Ethiopia's most modern and walkable city. With wide boulevards, lush green parks, and high-energy nightlife, Hawassa is the heartbeat of the Southern Rift Valley.</p>
+                <a href="booknow.html" class="btn-booking">Book Tour</a>
+            </div>
+        </div>
+
+        <div class="item" tabindex="0">
+            <img src="lake.jpg" alt="Lake Hawassa">
+            <div class="content">
+                <h2>Serene Lake</h2>
+                <p>The soul of the region. Lake Hawassa offers peaceful boat safaris, incredible birdwatching, and breathtaking sunsets. Home to pods of hippos and a thriving aquatic ecosystem.</p>
+                <a href="booknow.html" class="btn-booking">Book Tour</a>
+            </div>
+        </div>
+
+        <div class="item" tabindex="0">
+            <img src="amora gedel.jpg" alt="Amora Gedel Fish Market">
+            <div class="content">
+                <h2>Amora Gedel</h2>
+                <p>Experience the legendary lakeshore fish market. Famous for its fresh tilapia and the massive Marabou storks that dominate the shoreline at dawn. A true cultural landmark.</p>
+                <a href="booknow.html" class="btn-booking">Book Tour</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    const items = document.querySelectorAll('.item');
+    
+    // Mouse Interaction
+    items.forEach(item => {
+        item.addEventListener('click', () => {
+            document.querySelector('.item.active').classList.remove('active');
+            item.classList.add('active');
+        });
+    });
+
+    // Keyboard Interaction (Arrow Keys)
+    window.addEventListener('keydown', (e) => {
+        const active = document.querySelector('.item.active');
+        if (e.key === 'ArrowRight' && active.nextElementSibling) {
+            active.classList.remove('active');
+            active.nextElementSibling.classList.add('active');
+        } else if (e.key === 'ArrowLeft' && active.previousElementSibling) {
+            active.classList.remove('active');
+            active.previousElementSibling.classList.add('active');
+        }
+    });
+</script>
+
+</body>
+</html>

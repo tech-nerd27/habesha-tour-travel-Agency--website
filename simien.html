@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simien Mountains Adventure</title>
+    <style>
+        :root {
+            --index: calc(1vw + 1vh);
+            --transition: 0.7s cubic-bezier(.2, .6, .3, 1);
+            --gold: #f39c12;
+        }
+
+        body {
+            background-color: #050505;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+        }
+
+        .wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 95%;
+            height: 85vh;
+        }
+
+        .items {
+            display: flex;
+            gap: 0.8rem;
+            width: 100%;
+            height: 100%;
+            perspective: 2000px;
+        }
+
+        .item {
+            position: relative;
+            flex: 0.5; /* Width when closed */
+            height: 100%;
+            background-color: #111;
+            cursor: pointer;
+            border-radius: 15px;
+            transition: flex var(--transition), transform var(--transition), filter var(--transition);
+            filter: grayscale(1) brightness(0.3);
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* --- Expanded State --- */
+        .item.active {
+            flex: 5; /* Width when opened */
+            filter: grayscale(0) brightness(1);
+            transform: translateZ(30px);
+            border: 1px solid var(--gold);
+            z-index: 10;
+        }
+
+        /* --- Image Styling --- */
+        .item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ensures image fills the area without stretching */
+            display: block;
+            pointer-events: none; /* Prevents image dragging from interfering with clicks */
+        }
+
+        /* --- Neighboring Fan Effect --- */
+        .item.active + .item { transform: rotateY(20deg); filter: brightness(0.4); }
+        .items:has(.item.active) .item:has(+ .active) { transform: rotateY(-20deg); filter: brightness(0.4); }
+
+        /* --- Content Layout --- */
+        .content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 40px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.95) 60%);
+            color: white;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 0.5s ease;
+            pointer-events: none;
+        }
+
+        .item.active .content {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .content h2 { margin: 0; color: var(--gold); text-transform: uppercase; font-size: 2.2rem; }
+        .content p { font-size: 1.1rem; margin: 15px 0; max-width: 700px; line-height: 1.6; color: #ddd; }
+
+        .btn-more {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--gold);
+            color: black;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 4px;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        .btn-more:hover { background: #fff; }
+
+        .nav-hint {
+            position: absolute;
+            bottom: 3%;
+            color: #444;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <div class="items">
+        
+        <div class="item active" tabindex="0">
+            <img src="rasdashen.jpg" alt="Mount Ras Dashen">
+            <div class="content">
+                <h2>Simien Mountains: Ethiopia's Roof</h2>
+                <p>Rising to 4,550m, Mount Ras Dashen is the highest peak in Ethiopia. A UNESCO World Heritage site offering your ultimate adventure.</p>
+            </div>
+        </div>
+
+        <div class="item" tabindex="0">
+            <img src="walia ibex.jpg" alt="Walia Ibex">
+            <div class="content">
+                <h2>Walia Ibex</h2>
+                <p>The king of the cliffs. An endemic wild goat found only in the Simien Mountains, known for climbing the steepest rocky crags.</p>
+            </div>
+        </div>
+
+        <div class="item" tabindex="0">
+            <img src="simien wolf.jpg" alt="Simien Fox">
+            <div class="content">
+                <h2>Simien Fox</h2>
+                <p>Also known as the Ethiopian Wolf, it is the rarest canid in the world. They are the elegant, red-coated guardians of the afro-alpine moorlands.</p>
+            </div>
+        </div>
+
+        <div class="item" tabindex="0">
+            <img src="gelada monkey.jpg" alt="Gelada Monkey">
+            <div class="content">
+                <h2>Gelada Monkey</h2>
+                <p>The "Bleeding-heart Monkey." These social primates are famous for their golden manes and unique grass-eating habits on the plateaus.</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div class="nav-hint">Click an image or use Arrow Keys to expand</div>
+
+<script>
+    const items = document.querySelectorAll('.item');
+
+    items.forEach(item => {
+        item.addEventListener('click', () => {
+            // Remove active class from whichever item currently has it
+            document.querySelector('.item.active').classList.remove('active');
+            // Add active class to the clicked item
+            item.classList.add('active');
+        });
+    });
+
+    // Support for keyboard navigation
+    window.addEventListener('keydown', (e) => {
+        const active = document.querySelector('.item.active');
+        if (e.key === 'ArrowRight' && active.nextElementSibling) {
+            active.classList.remove('active');
+            active.nextElementSibling.classList.add('active');
+        } else if (e.key === 'ArrowLeft' && active.previousElementSibling) {
+            active.classList.remove('active');
+            active.previousElementSibling.classList.add('active');
+        }
+    });
+</script>
+
+</body>
+</html>
